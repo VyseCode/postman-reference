@@ -1,3 +1,53 @@
+# Postman Reference
+
+A Postman-inspired API workspace reference built for local use. It includes a collection tree, folders, request tabs and builder, environments, response viewer, saved examples, collection-run preview, documentation, a mock-route catalogue, and searchable request history.
+
+## Run locally
+
+Requirements: Node.js 20.9+, npm, and local MongoDB.
+
+```bash
+cp .env.example .env.local
+npm install
+npm run seed
+npm run dev
+```
+
+The default database is `postman_ref` at `mongodb://127.0.0.1:27017/postman_ref`. The production server binds to `127.0.0.1:4030`:
+
+```bash
+npm run build
+npm start
+```
+
+## Safe local mock routes
+
+The request builder accepts relative paths only. Send and collection-run operations call a fixed in-process route registry; they never execute arbitrary URLs or make outbound network requests.
+
+| Method | Route | Response |
+| --- | --- | --- |
+| GET | `/users` | Synthetic user fixtures; accepts a `limit` query parameter |
+| GET | `/users/:id` | A synthetic user fixture |
+| POST | `/users` | Validates JSON and returns a preview response without writing data |
+| GET | `/posts` | Synthetic post fixtures; accepts a `limit` query parameter |
+| GET | `/health` | Deterministic service-health response |
+| GET | `/metrics` | Synthetic metrics |
+
+The matching local HTTP mock paths are available under `/api/mock/*`. Unsupported routes return a local 404; unsupported methods return a local 405. Demo environment variables contain only a display base URL and workspace label—there is no credential store, authentication flow, external API integration, or arbitrary request forwarding.
+
+All collection, folder, request, environment, and request-history records are stored in MongoDB. `npm run seed` uses stable IDs and idempotent upserts; it does not drop collections or clear history.
+
+## Quality checks
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm run seed
+npm run smoke
+```
+
+The smoke check exercises local CRUD, deterministic responses, collection-run preview, docs, history, persistence, and the workspace in a headless browser. It removes its temporary collection when finished; history entries remain as normal request history.
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
