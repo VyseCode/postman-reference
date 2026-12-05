@@ -157,7 +157,7 @@ export async function createEnvironment(name: string) {
     name,
     preset: "local-demo",
     variables: {
-      baseUrl: "http://postman.local/api",
+      baseUrl: "http://127.0.0.1:4030/api/mock",
       workspace: "Workspace Demo",
     },
     active: true,

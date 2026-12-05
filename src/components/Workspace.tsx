@@ -700,18 +700,21 @@ export default function Workspace() {
             className={`rail-button ${navView === "collections" ? "selected" : ""}`}
             type="button"
             title="Collections"
+            aria-label="Collections"
             onClick={() => setNavView("collections")}
           ><Boxes size={18} /></button>
           <button
             className={`rail-button ${navView === "history" ? "selected" : ""}`}
             type="button"
             title="History"
+            aria-label="History"
             onClick={() => setNavView("history")}
           ><Clock3 size={18} /></button>
           <button
             className={`rail-button ${navView === "docs" ? "selected" : ""}`}
             type="button"
             title="Documentation & mock routes"
+            aria-label="Documentation & mock routes"
             onClick={() => setNavView("docs")}
           ><BookOpen size={18} /></button>
           <div className="rail-bottom">
@@ -952,7 +955,7 @@ export default function Workspace() {
                         <ChevronDown size={12} />
                       </button>
                     </div>
-                    <div className="request-base-url"><span className="env-dot" /> Safe local route <code>{activeEnvironment?.variables.baseUrl ?? "http://postman.local/api"}</code><span className="request-base-note">No external requests</span></div>
+                    <div className="request-base-url"><span className="env-dot" /> Safe local route <code>{activeEnvironment?.variables.baseUrl ?? "http://127.0.0.1:4030/api/mock"}</code><span className="request-base-note">No external requests</span></div>
 
                     <div className="editor-tabs">
                       {(["Params", "Headers", "Body", "Examples"] as RequestEditorTab[]).map((tab) => (

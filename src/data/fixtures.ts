@@ -82,7 +82,7 @@ export const seedEnvironments = [
     name: "Local Demo",
     preset: "local-demo",
     variables: {
-      baseUrl: "http://postman.local/api",
+      baseUrl: "http://127.0.0.1:4030/api/mock",
       workspace: "Workspace Demo",
     },
     active: true,
@@ -92,7 +92,7 @@ export const seedEnvironments = [
     name: "Local Demo — QA",
     preset: "local-demo",
     variables: {
-      baseUrl: "http://postman.local/api",
+      baseUrl: "http://127.0.0.1:4030/api/mock",
       workspace: "Workspace QA",
     },
     active: false,
