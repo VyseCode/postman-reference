@@ -227,13 +227,16 @@ export default function Workspace() {
         const refreshed = previous
           ? nextRequests.find((request) => request._id === previous._id)
           : undefined;
-        return refreshed ?? previous ?? nextRequests[0] ?? null;
+        return refreshed ?? nextRequests[0] ?? null;
       });
-      setOpenTabs((previous) =>
-        previous.length
-          ? previous.map((tab) => nextRequests.find((request) => request._id === tab._id) ?? tab)
-          : nextRequests.slice(0, 1),
-      );
+      setOpenTabs((previous) => {
+        const refreshedTabs = previous.flatMap((tab) => {
+          const refreshed = nextRequests.find((request) => request._id === tab._id);
+          if (refreshed) return [refreshed];
+          return tab.isNew ? [tab] : [];
+        });
+        return refreshedTabs.length ? refreshedTabs : nextRequests.slice(0, 1);
+      });
     } catch (error) {
       setRequestError(error instanceof Error ? error.message : "Could not load the workspace.");
     } finally {

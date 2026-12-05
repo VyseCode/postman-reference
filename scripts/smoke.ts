@@ -152,9 +152,20 @@ async function run() {
   await page.getByText("List users", { exact: false }).first().waitFor();
   await page.reload({ waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Documentation & mock routes" }).click();
-  await page.getByText("Built-in mock routes").waitFor();
+  await page.getByRole("heading", { name: "Built-in mock routes" }).waitFor();
   assert.deepEqual(pageErrors, [], "browser should not emit uncaught page errors");
+  if (temporaryCollectionId) {
+    const cleanup = await call(`/api/collections/${temporaryCollectionId}`, "DELETE");
+    assert.equal(cleanup.status, 200);
+    temporaryCollectionId = "";
+  }
+  await page.reload({ waitUntil: "networkidle" });
+  await page.getByRole("button", { name: /List users/ }).first().click();
+  const requestNameInput = page.locator('input[aria-label="Request name"]');
+  await requestNameInput.waitFor();
+  assert.equal(await requestNameInput.inputValue(), "List users");
   await page.getByRole("button", { name: "Collections" }).click();
+  await page.getByRole("heading", { name: "Collections" }).waitFor();
   await page.screenshot({
     path: process.env.SMOKE_SCREENSHOT ?? "/tmp/postman-reference-smoke.png",
     fullPage: true,
